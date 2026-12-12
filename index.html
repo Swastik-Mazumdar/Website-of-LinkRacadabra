@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <title>LinkResurrector — Keep the Web Connected</title>
+  <meta name="description"
+    content="LinkResurrector helps recover broken links by investigating their history and finding working destinations when replacements exist." />
+  <link rel="icon" type="image/png" href="./assets/icon48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Loading Screen: Pure black, orbiting particles build the real logo, then scroll to start -->
+  <section id="start-screen" class="start-screen" aria-label="Welcome">
+    <canvas id="logo-particles" aria-hidden="true"></canvas>
+    <div class="start-center">
+      <div class="logo-stage">
+        <img src="./assets/icon128.png" alt="LinkResurrector logo" id="logo-source" class="logo-source" />
+      </div>
+      <h1 class="start-title" id="start-title">LinkResurrector</h1>
+    </div>
+
+    <a href="#sec-network" class="start-scroll-cue" id="start-scroll-cue">
+      <span>Scroll down to get started</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+
+  <!-- Sticky Header (Docked via 1:1 scroll morph from loading screen) -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#sec-network" class="brand-mark">
+        <img src="./assets/icon128.png" alt="LinkResurrector" />
+        <span>LinkResurrector</span>
+      </a>
+
+      <nav class="chapter-rail" aria-label="Sections">
+        <a href="#sec-network">Product</a>
+        <a href="#sec-engine">Tracer</a>
+        <a href="#sec-how">Workflow</a>
+        <a href="#sec-security">Security</a>
+        <a href="#sec-faq">FAQ</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="mobile-sidebar" id="mobile-sidebar" aria-hidden="true">
+    <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop"></div>
+    <nav class="mobile-sidebar-drawer" aria-label="Mobile navigation">
+      <div class="mobile-sidebar-head">
+        <span class="mobile-sidebar-title">Sections</span>
+        <button class="mobile-sidebar-close" id="mobile-sidebar-close" type="button" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <a href="#sec-network">Product</a>
+      <a href="#sec-engine">Tracer</a>
+      <a href="#sec-how">Workflow</a>
+      <a href="#sec-security">Security</a>
+      <a href="#sec-faq">FAQ</a>
+    </nav>
+  </aside>
+
+  <!-- Fixed 3D Architectural World (Active after loading screen) -->
+  <canvas id="bg-world" aria-hidden="true"></canvas>
+
+  <div class="logo-portal-overlay" id="logo-portal" aria-hidden="true">
+    <div class="logo-portal-stage">
+      <svg class="logo-portal-svg portal-half portal-half--tl" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+        <path d="M70 158V98C70 82.536 82.536 70 98 70H150V96H98C96.895 96 96 96.895 96 98V158H70Z" fill="#F4F6FA" />
+        <path d="M104 152L128 128" stroke="#38BDF8" stroke-width="24" stroke-linecap="round" />
+      </svg>
+      <svg class="logo-portal-svg portal-half portal-half--br" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+        <path d="M186 98V158C186 173.464 173.464 186 158 186H106V160H158C159.105 160 160 159.105 160 158V98H186Z" fill="#F4F6FA" />
+        <path d="M128 128L152 104" stroke="#38BDF8" stroke-width="24" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <main id="experience-scroll">
+    <!-- Section 1: Sticky 3D Flip Stage (Random Sites -> 404s -> 180deg Flip -> Maximized 5-Tab Walkthrough) -->
+    <section id="sec-network" class="browse-rot-section"
+      aria-label="Broken links simulation and LinkResurrector dashboard">
+      <div class="browse-rot-sticky">
+        <div class="shell flip-stage">
+          <div class="flip-card" id="flip-card">
+            <!-- Front Face: Browser Simulation -->
+            <div class="flip-face flip-face--front">
+              <div class="world-browser">
+                <div class="wb-topbar">
+                  <div class="wb-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="wb-searchbar">
+                    <span class="wb-lock" aria-hidden="true">https://</span>
+                    <span class="wb-typed" id="wb-typed-url">xyz.com</span>
+                  </div>
+                  <span class="wb-counter" id="wb-counter">6 open sites</span>
+                </div>
+
+                <div class="wb-grid">
+                  <div class="wb-site" data-site="0">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">xyz.com</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">Product Design &amp; Notes</p>
+                  </div>
+
+                  <div class="wb-site" data-site="1">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">atlas-notes.io</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">Architecture Reference</p>
+                  </div>
+
+                  <div class="wb-site" data-site="2">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">old-docs.net/v1</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">API Documentation</p>
+                  </div>
+
+                  <div class="wb-site" data-site="3">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">pixelvault.co</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">Shader Experiments</p>
+                  </div>
+
+                  <div class="wb-site" data-site="4">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">study-archive.dev</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">Research Benchmarks</p>
+                  </div>
+
+                  <div class="wb-site" data-site="5">
+                    <div class="wb-site-head">
+                      <span class="wb-domain">dev-recipes.org</span>
+                      <span class="wb-status" data-site-status>200 OK</span>
+                    </div>
+                    <p class="wb-site-title">Browser Storage Patterns</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rot-message" id="rot-message">
+                <h2 class="rot-headline">Tired of links breaking before you return?</h2>
+                <p class="rot-sub">
+                  Saved sites quietly turn into dead domains and 404s, leaving no trace of where the page moved.
+                </p>
+              </div>
+            </div>
+
+            <!-- Back Face: Presenting 1.3.0 -> Maximizes -> 5-Tab Walkthrough -->
+            <div class="flip-face flip-face--back">
+              <div class="back-head-stack">
+                <div class="presenting-header" id="presenting-header">
+                  <h2 class="section-title">Presenting LinkResurrector 1.3.0 — our newest creation</h2>
+                </div>
+
+                <div class="tour-header" id="tour-header">
+                  <h2 class="section-title" id="tour-title">Overview &amp; Vault Integrity</h2>
+                  <p class="env-body" id="tour-desc">
+                    See the live ratio of Active, Verified, and Dead 404 links in your local vault, or launch Trace URL
+                    directly.
+                  </p>
+                  <div class="tour-pills" role="tablist" aria-label="Dashboard tabs">
+                    <button class="tour-pill is-active" data-tour="0" type="button">Overview</button>
+                    <button class="tour-pill" data-tour="1" type="button">Saved Links</button>
+                    <button class="tour-pill" data-tour="2" type="button">Dead · 404s</button>
+                    <button class="tour-pill" data-tour="3" type="button">Resurrector</button>
+                    <button class="tour-pill" data-tour="4" type="button">Settings</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tour-stage">
+                <div class="tour-dash" id="tour-dash">
+                  <img src="./assets/linkresurrector-ui.png" alt="LinkResurrector v1.3.0 dashboard" class="tour-img"
+                    id="tour-img" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Sticky 3D Emergence Stage -->
+    <div id="env-stage" class="env-stage">
+      <div class="env-sticky-viewport">
+        <!-- Section 2: Open-Layout Live URL Tracer -->
+        <section id="sec-engine" class="env-section">
+          <div class="shell">
+            <div class="section-head">
+              <h2 class="section-title">Not every broken link is a dead end</h2>
+              <p class="env-body">
+                Select a broken URL and run a trace to watch LinkResurrector check live status, Wayback CDX history, and
+                redirects—or mark an unrecoverable link unavailable.
+              </p>
+            </div>
+
+            <div class="tracer-grid">
+              <div class="tracer-controls">
+                <div class="tracer-list" role="tablist" aria-label="Sample URLs to trace">
+                  <button class="tracer-option is-active" data-case="0" type="button" role="tab">
+                    <span class="status-code status-code--err">404</span>
+                    <span class="tracer-url">docs.legacy-auth.io/v1/tokens</span>
+                  </button>
+                  <button class="tracer-option" data-case="1" type="button" role="tab">
+                    <span class="status-code status-code--warn">301</span>
+                    <span class="tracer-url">studio-k.dev/engine</span>
+                  </button>
+                  <button class="tracer-option" data-case="2" type="button" role="tab">
+                    <span class="status-code status-code--err">GONE</span>
+                    <span class="tracer-url">notes.ephemeral-lab.org/2021/draft</span>
+                  </button>
+                </div>
+
+                <button class="btn-primary" id="btn-run-trace" type="button">
+                  Run Trace
+                </button>
+              </div>
+
+              <div class="tracer-readout" id="engine-readout" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: How It Works (Real v1.3.0 Popup + Hairline Architecture Breakdown) -->
+        <section id="sec-how" class="env-section">
+          <div class="shell how-grid">
+            <div>
+              <h2 class="section-title">From active tab to verified successor</h2>
+              <dl class="architecture-list" id="how-steps">
+                <div class="arch-row is-active" data-step="0" data-status="accent">
+                  <dt>Save from the active tab</dt>
+                  <dd>
+                    Clicking the LinkResurrector popup captures the current tab via <code>activeTab</code>,
+                    auto-categorizes it, and queues an initial check in <code>chrome.storage.local</code>.
+                  </dd>
+                </div>
+                <div class="arch-row" data-step="1" data-status="warn">
+                  <dt>Monitor redirects and health in the background</dt>
+                  <dd>
+                    <code>background.js</code> schedules bounded sweeps with <code>chrome.alarms</code> and inspects
+                    <code>chrome.webRequest.onHeadersReceived</code> for 301–308 <code>Location</code> headers.
+                  </dd>
+                </div>
+                <div class="arch-row" data-step="2" data-status="dead">
+                  <dt>Investigate history on-device</dt>
+                  <dd>
+                    <code>com.linkresurrector.native</code> queries Internet Archive CDX, extracts HTML migration clues,
+                    and verifies candidate destinations over framed stdio JSON.
+                  </dd>
+                </div>
+                <div class="arch-row" data-step="3" data-status="ok">
+                  <dt>Keep original and successor URLs separate</dt>
+                  <dd>
+                    The full-tab dashboard stores your original URL, HTTP status, Wayback fallback, and verified
+                    <code>successorUrl</code> independently.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="how-popup-col">
+              <div class="how-pipeline-hud" id="how-pipeline-hud" data-status="accent">
+                <span class="hud-dot"></span>
+                <span class="hud-label" id="how-hud-label">Step 1 · Capture activeTab</span>
+                <span class="hud-badge" id="how-hud-badge">QUEUED</span>
+              </div>
+              <div class="popup-frame" id="how-popup-frame" data-status="accent">
+                <div class="popup-scanline" aria-hidden="true"></div>
+                <img src="./assets/popup-v130.png" alt="LinkResurrector v1.3.0 extension popup" class="popup-img" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Security & Privacy -->
+        <section id="sec-security" class="env-section">
+          <div class="shell security-grid">
+            <div>
+              <h2 class="section-title">Local-first and transparent by design</h2>
+              <p class="env-body">
+                Every protection below reflects verified behavior in the LinkResurrector v1.3.0 codebase.
+              </p>
+            </div>
+
+            <dl class="architecture-list">
+              <div class="arch-row">
+                <dt>Local-only link storage</dt>
+                <dd>
+                  Saved records persist in <code>chrome.storage.local</code> within your browser profile. There is no
+                  cloud account or cross-computer sync.
+                </dd>
+              </div>
+              <div class="arch-row">
+                <dt>Conservative successor verification</dt>
+                <dd>
+                  Original URLs are never overwritten—only independently verified destinations become
+                  <code>successorUrl</code>, and dead ends stay marked permanently unavailable.
+                </dd>
+              </div>
+              <div class="arch-row">
+                <dt>Stdio-only native messaging</dt>
+                <dd>
+                  <code>com.linkresurrector.native</code> communicates over framed stdio JSON and never listens on
+                  localhost or any open network port.
+                </dd>
+              </div>
+              <div class="arch-row">
+                <dt>Origin-restricted &amp; SSRF-guarded</dt>
+                <dd>
+                  The installer restricts the native host to the extension ID, while <code>ssrf.js</code> validates
+                  DNS/IPs and bounds HTTP checks.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Section 5: FAQ -->
+        <section id="sec-faq" class="env-section">
+          <div class="shell">
+            <div class="section-head">
+              <h2 class="section-title">Questions &amp; direct answers</h2>
+            </div>
+
+            <div class="faq-grid">
+              <div class="faq-list" role="tablist" aria-label="Frequently asked questions">
+                <button class="faq-tab is-active" data-faq="0" data-status="dead" type="button" role="tab"
+                  aria-selected="true">
+                  <span class="faq-tab-dot"></span>
+                  <span class="faq-tab-q">Can every broken link be restored?</span>
+                  <span class="faq-tab-tag">404 DEAD</span>
+                </button>
+                <button class="faq-tab" data-faq="1" data-status="warn" type="button" role="tab" aria-selected="false">
+                  <span class="faq-tab-dot"></span>
+                  <span class="faq-tab-q">How does installation work after clicking Add to Chrome?</span>
+                  <span class="faq-tab-tag">301 SETUP</span>
+                </button>
+                <button class="faq-tab" data-faq="2" data-status="ok" type="button" role="tab" aria-selected="false">
+                  <span class="faq-tab-dot"></span>
+                  <span class="faq-tab-q">Does the extension send my bookmarks to a server?</span>
+                  <span class="faq-tab-tag">LOCAL OK</span>
+                </button>
+                <button class="faq-tab" data-faq="3" data-status="ok" type="button" role="tab" aria-selected="false">
+                  <span class="faq-tab-dot"></span>
+                  <span class="faq-tab-q">Which Chrome versions are supported?</span>
+                  <span class="faq-tab-tag">MV3 LIVE</span>
+                </button>
+              </div>
+
+              <div class="faq-panel" id="faq-panel" data-status="dead" aria-live="polite">
+                <div class="faq-panel-head">
+                  <span class="faq-panel-dot"></span>
+                  <span class="faq-panel-status" id="faq-panel-status">404 · PERMANENTLY UNAVAILABLE</span>
+                </div>
+                <h3 class="faq-panel-title" id="faq-panel-title">Can every broken link be restored?</h3>
+                <p class="faq-panel-body" id="faq-panel-body">
+                  No. If a site vanished without Wayback CDX snapshots, redirects, or verifiable clues, LinkResurrector
+                  marks it permanently unavailable rather than fabricating a replacement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Final Installation (Single Add to Chrome CTA) -->
+        <section id="sec-install" class="env-section sec-install">
+          <div class="shell install-center">
+            <h2 class="final-title">Keep the web connected</h2>
+            <p class="final-subtitle">Give broken links another chance.</p>
+
+            <button id="add-to-chrome-btn" class="btn-add-chrome" type="button">
+              <span>Add to Chrome</span>
+            </button>
+
+            <p class="download-feedback" id="download-feedback" aria-live="polite" hidden></p>
+
+            <div class="install-guide" id="install-guide" hidden>
+              <h3>Load LinkResurrector in Chrome (Developer Mode)</h3>
+              <ol>
+                <li>Unzip <code>LinkResurrector-v1.3.0.zip</code>.</li>
+                <li>
+                  Open
+                  <button class="copy-ext-btn" id="copy-extensions-btn" type="button">
+                    <code>chrome://extensions</code>
+                    <span id="copy-extensions-status">Copy</span>
+                  </button>
+                  and turn on <strong>Developer mode</strong>.
+                </li>
+                <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="env-footer">
+      <div class="shell footer-flex">
+        <span>LinkResurrector v1.3.0 · Local-first link recovery</span>
+        <div class="footer-nav">
+          <a href="#sec-network">Product</a>
+          <a href="#sec-engine">Tracer</a>
+          <a href="#sec-security">Security</a>
+          <a href="#sec-faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./world-bg.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
