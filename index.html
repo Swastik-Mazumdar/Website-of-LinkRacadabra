@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b0c0e" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ 'sha256-+wmuh/SmiUlBxrrVrrKTVUMlafBHSeC5pRoal3fOkTM=' 'sha256-3gKkzXaTRGO4zZpTLfSw9r6z9Urga5WgWGYJd9yEmfA='; style-src 'self' https://fonts.googleapis.com 'sha256-BGX4FUKrt+KjzzIA8jwg1sHbVgYT089Vlezddpdjy+0='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ 'sha256-s+mptLwX+CH6Y2Fu8PSfdk8KU7noNFIKVqjx5PaKpZc=' 'sha256-nCGrsdhxxYC0xLcUjgAWVTM9EFQCIci1eyzfrLUxQ+U='; style-src 'self' https://fonts.googleapis.com 'sha256-BGX4FUKrt+KjzzIA8jwg1sHbVgYT089Vlezddpdjy+0='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>LinkResurrector — Keep the Web Connected</title>
   <meta name="description"
     content="LinkResurrector helps recover broken links by investigating their history and finding working destinations when replacements exist." />
@@ -2401,8 +2401,7 @@ code {
 
   function onScroll() {
     const sy = window.scrollY;
-    const startH = startScreen ? startScreen.offsetHeight : window.innerHeight;
-    const shouldShow = sy > startH * 0.32;
+    const shouldShow = sy > 16;
     if (shouldShow !== isActive) {
       isActive = shouldShow;
       canvas.classList.toggle("is-active", isActive);
@@ -2851,6 +2850,7 @@ code {
     const p = Math.max(0, Math.min(1, sy / m.endY));
 
     if (p <= 0.002) {
+      startScreen.style.backgroundColor = "#000000";
       logoImg.style.transition = "";
       logoImg.style.transform = "";
       logoImg.style.visibility = "";
@@ -2861,6 +2861,9 @@ code {
       siteHeader.classList.remove("is-active", "is-docked");
       return;
     }
+
+    const startBgAlpha = Math.max(0, 1 - Math.max(0, (p - 0.12) / 0.52));
+    startScreen.style.backgroundColor = `rgba(0, 0, 0, ${startBgAlpha.toFixed(3)})`;
 
     const easeP = 1 - Math.pow(1 - p, 2);
     const logoScale = 1 + (m.dstLogoW / m.srcLogoW - 1) * easeP;
