@@ -3530,7 +3530,7 @@
         const vw = window.innerWidth;
         const stageRect = envStage.getBoundingClientRect();
         const scrollable = Math.max(1, envStage.offsetHeight - vh);
-        const targetStageP = clamp01(-stageRect.top / scrollable);
+        const targetStageP = stageRect.top > 0 ? 0 : clamp01(-stageRect.top / scrollable);
         if (typeof updateSectionEmerge.smoothP !== "number") {
           updateSectionEmerge.smoothP = targetStageP;
         }
@@ -3546,8 +3546,8 @@
         for (let i = 0; i < count; i++) {
           const item = emergeItems[i];
           const rawLocalP = (stageP - i * slice) / slice;
-          // Overlap emergence slightly with previous card exit (-0.14 -> 0) so no black gap appears
-          const localP = rawLocalP > -0.14 && rawLocalP <= 0 ? (rawLocalP + 0.14) * 0.55 : rawLocalP;
+          // Overlap emergence slightly with previous card exit (-0.14 -> 0) for cards after the first
+          const localP = i > 0 && rawLocalP > -0.14 && rawLocalP <= 0 ? (rawLocalP + 0.14) * 0.55 : rawLocalP;
           const isLast = i === count - 1;
 
           if (localP <= 0) {
