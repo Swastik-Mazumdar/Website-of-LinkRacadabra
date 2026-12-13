@@ -8,9 +8,9 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/three@0.160.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>LinkResurrector — Keep the Web Connected</title>
+  <title>LinkRacadabra — Keep the Web Connected</title>
   <meta name="description"
-    content="LinkResurrector helps recover broken links by investigating their history and finding working destinations when replacements exist." />
+    content="LinkRacadabra helps recover broken links by investigating their history and finding working destinations when replacements exist." />
   <link rel="icon" type="image/png" href="./assets/icon48.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1899,9 +1899,9 @@
     <canvas id="logo-particles" aria-hidden="true"></canvas>
     <div class="start-center">
       <div class="logo-stage">
-        <img src="./assets/icon128.png" alt="LinkResurrector logo" id="logo-source" class="logo-source" />
+        <img src="./assets/icon128.png" alt="LinkRacadabra logo" id="logo-source" class="logo-source" />
       </div>
-      <h1 class="start-title" id="start-title">LinkResurrector</h1>
+      <h1 class="start-title" id="start-title">LinkRacadabra</h1>
     </div>
 
     <a href="#sec-network" class="start-scroll-cue" id="start-scroll-cue">
@@ -1914,8 +1914,8 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a href="#sec-network" class="brand-mark">
-        <img src="./assets/icon128.png" alt="LinkResurrector" />
-        <span>LinkResurrector</span>
+        <img src="./assets/icon128.png" alt="LinkRacadabra" />
+        <span>LinkRacadabra</span>
       </a>
 
       <nav class="chapter-rail" aria-label="Sections">
@@ -1971,7 +1971,7 @@
   <main id="experience-scroll">
     <!-- Section 1: Sticky 3D Flip Stage (Random Sites -> 404s -> 180deg Flip -> Maximized 5-Tab Walkthrough) -->
     <section id="sec-network" class="browse-rot-section"
-      aria-label="Broken links simulation and LinkResurrector dashboard">
+      aria-label="Broken links simulation and LinkRacadabra dashboard">
       <div class="browse-rot-sticky">
         <div class="shell flip-stage">
           <div class="flip-card" id="flip-card">
@@ -2053,7 +2053,7 @@
             <div class="flip-face flip-face--back">
               <div class="back-head-stack">
                 <div class="presenting-header" id="presenting-header">
-                  <h2 class="section-title">Presenting LinkResurrector 1.3.0 — our newest creation</h2>
+                  <h2 class="section-title">Presenting LinkRacadabra 1.3.0 — our newest creation</h2>
                 </div>
 
                 <div class="tour-header" id="tour-header">
@@ -2067,7 +2067,7 @@
 
               <div class="tour-stage">
                 <div class="tour-dash" id="tour-dash">
-                  <img src="./assets/linkresurrector-ui.png" alt="LinkResurrector v1.3.0 dashboard" class="tour-img"
+                  <img src="./assets/linkracadabra-ui.png" alt="LinkRacadabra v1.3.0 dashboard" class="tour-img"
                     id="tour-img" />
                 </div>
               </div>
@@ -2086,7 +2086,7 @@
             <div class="section-head">
               <h2 class="section-title">Not every broken link is a dead end</h2>
               <p class="env-body">
-                Select a broken URL and run a trace to watch LinkResurrector check live status, Wayback CDX history, and
+                Select a broken URL and run a trace to watch LinkRacadabra check live status, Wayback CDX history, and
                 redirects—or mark an unrecoverable link unavailable.
               </p>
             </div>
@@ -2127,7 +2127,7 @@
                 <div class="arch-row is-active" data-step="0" data-status="accent">
                   <dt>Save from the active tab</dt>
                   <dd>
-                    Clicking the LinkResurrector popup captures the current tab via <code>activeTab</code>,
+                    Clicking the LinkRacadabra popup captures the current tab via <code>activeTab</code>,
                     auto-categorizes it, and queues an initial check in <code>chrome.storage.local</code>.
                   </dd>
                 </div>
@@ -2141,7 +2141,7 @@
                 <div class="arch-row" data-step="2" data-status="dead">
                   <dt>Investigate history on-device</dt>
                   <dd>
-                    <code>com.linkresurrector.native</code> queries Internet Archive CDX, extracts HTML migration clues,
+                    <code>com.linkracadabra.native</code> queries Internet Archive CDX, extracts HTML migration clues,
                     and verifies candidate destinations over framed stdio JSON.
                   </dd>
                 </div>
@@ -2163,7 +2163,7 @@
               </div>
               <div class="popup-frame" id="how-popup-frame" data-status="accent">
                 <div class="popup-scanline" aria-hidden="true"></div>
-                <img src="./assets/popup-v130.png" alt="LinkResurrector v1.3.0 extension popup" class="popup-img" />
+                <img src="./assets/popup-v130.png" alt="LinkRacadabra v1.3.0 extension popup" class="popup-img" />
               </div>
             </div>
           </div>
@@ -2175,7 +2175,7 @@
             <div>
               <h2 class="section-title">Local-first and transparent by design</h2>
               <p class="env-body">
-                Every protection below reflects verified behavior in the LinkResurrector v1.3.0 codebase.
+                Every protection below reflects verified behavior in the LinkRacadabra v1.3.0 codebase.
               </p>
             </div>
 
@@ -2197,7 +2197,7 @@
               <div class="arch-row">
                 <dt>Stdio &amp; token-authenticated local IPC</dt>
                 <dd>
-                  <code>com.linkresurrector.native</code> communicates over framed stdio JSON, and any localhost
+                  <code>com.linkracadabra.native</code> communicates over framed stdio JSON, and any localhost
                   daemon fallback (<code>127.0.0.1:8787</code>) requires a session Bearer token issued by the native
                   host.
                 </dd>
@@ -2252,7 +2252,7 @@
                 </div>
                 <h3 class="faq-panel-title" id="faq-panel-title">Can every broken link be restored?</h3>
                 <p class="faq-panel-body" id="faq-panel-body">
-                  No. If a site vanished without Wayback CDX snapshots, redirects, or verifiable clues, LinkResurrector
+                  No. If a site vanished without Wayback CDX snapshots, redirects, or verifiable clues, LinkRacadabra
                   marks it permanently unavailable rather than fabricating a replacement.
                 </p>
               </div>
@@ -2273,9 +2273,9 @@
             <p class="download-feedback" id="download-feedback" aria-live="polite" hidden></p>
 
             <div class="install-guide" id="install-guide" hidden>
-              <h3>Load LinkResurrector in Chrome (Developer Mode)</h3>
+              <h3>Load LinkRacadabra in Chrome (Developer Mode)</h3>
               <ol>
-                <li>Unzip <code>LinkResurrector-v1.3.0.zip</code>.</li>
+                <li>Unzip <code>LinkRacadabra-v1.3.0.zip</code>.</li>
                 <li>
                   Open
                   <button class="copy-ext-btn" id="copy-extensions-btn" type="button">
@@ -2294,7 +2294,7 @@
 
     <footer class="env-footer">
       <div class="shell footer-flex">
-        <span>LinkResurrector v1.3.0 · Local-first link recovery</span>
+        <span>LinkRacadabra v1.3.0 · Local-first link recovery</span>
         <div class="footer-nav">
           <a href="#sec-network">Product</a>
           <a href="#sec-engine">Tracer</a>
@@ -3190,36 +3190,36 @@
 
       const TOUR_TABS = [
         {
-          img: "./assets/linkresurrector-ui.png",
-          alt: "LinkResurrector v1.3.0 Overview tab",
+          img: "./assets/linkracadabra-ui.png",
+          alt: "LinkRacadabra v1.3.0 Overview tab",
           title: "Overview & Vault Integrity",
           desc: "See the live ratio of Active, Verified, and Dead 404 links, plus Total Saved, Active, Resurrected, and Dead counters.",
           tilt: "perspective(1500px) rotateY(3deg) rotateX(2deg) scale(1.0)",
         },
         {
           img: "./assets/tab-saved.png",
-          alt: "LinkResurrector v1.3.0 Saved Links tab",
+          alt: "LinkRacadabra v1.3.0 Saved Links tab",
           title: "Saved Links & Auto-Categorization",
           desc: "All monitored URLs organized by category, with save dates, status filters, and instant search across your local vault.",
           tilt: "perspective(1500px) rotateY(-3deg) rotateX(2deg) scale(1.01)",
         },
         {
           img: "./assets/tab-dead.png",
-          alt: "LinkResurrector v1.3.0 Dead 404s tab",
+          alt: "LinkRacadabra v1.3.0 Dead 404s tab",
           title: "Dead · 404s Quarantine",
           desc: "Unreachable links are isolated and locked here until a live migration or historical successor is independently verified.",
           tilt: "perspective(1500px) rotateY(3deg) rotateX(-2deg) scale(1.01)",
         },
         {
           img: "./assets/tab-resurrector.png",
-          alt: "LinkResurrector v1.3.0 Resurrector tab",
+          alt: "LinkRacadabra v1.3.0 Resurrector tab",
           title: "Resurrector URL Tracer",
           desc: "Enter any broken or moved URL to trace redirects, query Wayback CDX history, and verify the live destination.",
           tilt: "perspective(1500px) rotateY(-3deg) rotateX(-2deg) scale(1.02)",
         },
         {
           img: "./assets/tab-settings.png",
-          alt: "LinkResurrector v1.3.0 Settings tab",
+          alt: "LinkRacadabra v1.3.0 Settings tab",
           title: "Settings & Auto-Check Schedule",
           desc: "Configure periodic background monitoring, local storage controls, and the optional on-device native messaging helper.",
           tilt: "perspective(1500px) rotateY(0deg) rotateX(0deg) scale(1.0)",
@@ -3869,7 +3869,7 @@
           badge: "404 · PERMANENTLY UNAVAILABLE",
           title: "Can every broken link be restored?",
           parts: [
-            "No. If a site vanished without Wayback CDX snapshots, redirects, or verifiable clues, LinkResurrector marks it permanently unavailable rather than fabricating a replacement.",
+            "No. If a site vanished without Wayback CDX snapshots, redirects, or verifiable clues, LinkRacadabra marks it permanently unavailable rather than fabricating a replacement.",
           ],
         },
         {
@@ -3878,7 +3878,7 @@
           title: "How does installation work after clicking Add to Chrome?",
           parts: [
             "Clicking Add to Chrome downloads the ",
-            { code: "LinkResurrector-v1.3.0.zip" },
+            { code: "LinkRacadabra-v1.3.0.zip" },
             " extension package (SHA-256 published in the install guide). Because Chrome requires Developer Mode for unpacked builds outside the Chrome Web Store, you verify the checksum, unzip the file, and load it at ",
             { code: "chrome://extensions" },
             ".",
@@ -3969,14 +3969,14 @@
       if (addBtn) {
         addBtn.addEventListener("click", () => {
           const a = document.createElement("a");
-          a.href = "./downloads/LinkResurrector-v1.3.0.zip";
-          a.download = "LinkResurrector-v1.3.0.zip";
+          a.href = "./downloads/LinkRacadabra-v1.3.0.zip";
+          a.download = "LinkRacadabra-v1.3.0.zip";
           document.body.appendChild(a);
           a.click();
           a.remove();
 
           if (feedback) {
-            feedback.textContent = "Downloading LinkResurrector-v1.3.0.zip...";
+            feedback.textContent = "Downloading LinkRacadabra-v1.3.0.zip...";
             feedback.hidden = false;
           }
           if (installGuide) installGuide.hidden = false;
