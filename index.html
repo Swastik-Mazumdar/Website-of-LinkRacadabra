@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b0c0e" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ 'sha256-zLkrMbRY8ulFtjRYOgD0io94XcK2p+Z6Tf6msB0U/PM=' 'sha256-objjqefhqwyuDoLvDC+ijKQ+yIwBIYjHF6j6RVXFjCM='; style-src 'self' https://fonts.googleapis.com 'sha256-UiwfpVCl0epFjwkkKrLfcbI7+HDRmoviYyu0mdc/T/A='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ 'sha256-+wmuh/SmiUlBxrrVrrKTVUMlafBHSeC5pRoal3fOkTM=' 'sha256-3gKkzXaTRGO4zZpTLfSw9r6z9Urga5WgWGYJd9yEmfA='; style-src 'self' https://fonts.googleapis.com 'sha256-BGX4FUKrt+KjzzIA8jwg1sHbVgYT089Vlezddpdjy+0='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>LinkResurrector — Keep the Web Connected</title>
   <meta name="description"
     content="LinkResurrector helps recover broken links by investigating their history and finding working destinations when replacements exist." />
@@ -48,8 +48,27 @@ html.is-loading,
 body.is-loading {
   overflow: hidden !important;
   height: 100vh !important;
-  height: 100svh !important;
+  height: 100dvh !important;
   touch-action: none;
+  background: #000000 !important;
+}
+
+html.is-loading #experience-scroll,
+html.is-loading .site-header,
+html.is-loading #bg-world {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.is-loading .start-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  z-index: 95 !important;
 }
 
 *,
@@ -600,12 +619,48 @@ code {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: 70vh;
+  max-height: 76vh;
   transition: opacity 200ms var(--ease-out);
 }
 
 .tour-img.is-swapping {
   opacity: 0.35;
+}
+
+.dash-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dash-hotspot {
+  position: absolute;
+  left: 1.4%;
+  width: 17.2%;
+  height: 4.8%;
+  pointer-events: auto;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.dash-hotspot[data-tour="0"] { top: 15.8%; }
+.dash-hotspot[data-tour="1"] { top: 21.3%; }
+.dash-hotspot[data-tour="2"] { top: 26.8%; }
+.dash-hotspot[data-tour="3"] { top: 36.2%; }
+.dash-hotspot[data-tour="4"] { top: 41.6%; }
+
+.dash-hotspot:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.dash-hotspot.is-active {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.14);
 }
 
 /* =========================================================
@@ -1864,13 +1919,6 @@ code {
                     See the live ratio of Active, Verified, and Dead 404 links in your local vault, or launch Trace URL
                     directly.
                   </p>
-                  <div class="tour-pills" role="tablist" aria-label="Dashboard tabs">
-                    <button class="tour-pill is-active" data-tour="0" type="button">Overview</button>
-                    <button class="tour-pill" data-tour="1" type="button">Saved Links</button>
-                    <button class="tour-pill" data-tour="2" type="button">Dead · 404s</button>
-                    <button class="tour-pill" data-tour="3" type="button">Resurrector</button>
-                    <button class="tour-pill" data-tour="4" type="button">Settings</button>
-                  </div>
                 </div>
               </div>
 
@@ -1878,6 +1926,13 @@ code {
                 <div class="tour-dash" id="tour-dash">
                   <img src="./assets/linkresurrector-ui.png" alt="LinkResurrector v1.3.0 dashboard" class="tour-img"
                     id="tour-img" />
+                  <div class="dash-hotspots" role="tablist" aria-label="Dashboard sidebar tabs">
+                    <button class="dash-hotspot is-active" data-tour="0" type="button" role="tab" aria-label="Overview"></button>
+                    <button class="dash-hotspot" data-tour="1" type="button" role="tab" aria-label="Saved Links"></button>
+                    <button class="dash-hotspot" data-tour="2" type="button" role="tab" aria-label="Dead 404s"></button>
+                    <button class="dash-hotspot" data-tour="3" type="button" role="tab" aria-label="Resurrector"></button>
+                    <button class="dash-hotspot" data-tour="4" type="button" role="tab" aria-label="Settings"></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2149,26 +2204,54 @@ code {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0b0c0e, 0.028);
+  scene.fog = new THREE.FogExp2(0x0b0c0e, 0.015);
 
-  const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
+  function getResponsiveFov(w, h) {
+    const aspect = w / Math.max(1, h);
+    return aspect < 1 ? Math.min(78, Math.round(52 / Math.max(0.62, aspect * 1.12))) : 52;
+  }
+
+  const camera = new THREE.PerspectiveCamera(
+    getResponsiveFov(window.innerWidth, window.innerHeight),
+    window.innerWidth / Math.max(1, window.innerHeight),
+    0.1,
+    130
+  );
   camera.position.set(0, 0, 18);
 
   // Obsidian perspective corridor grids (higher visibility for depth cues)
-  const floorGrid = new THREE.GridHelper(96, 36, 0x263145, 0x161b26);
+  const floorGrid = new THREE.GridHelper(120, 44, 0x2d3c56, 0x18202e);
   floorGrid.position.set(0, -6.5, -18);
   floorGrid.material.transparent = true;
-  floorGrid.material.opacity = 0.65;
+  floorGrid.material.opacity = 0.72;
   scene.add(floorGrid);
 
-  const ceilGrid = new THREE.GridHelper(96, 36, 0x263145, 0x161b26);
+  const ceilGrid = new THREE.GridHelper(120, 44, 0x2d3c56, 0x18202e);
   ceilGrid.position.set(0, 6.5, -18);
   ceilGrid.material.transparent = true;
-  ceilGrid.material.opacity = 0.38;
+  ceilGrid.material.opacity = 0.46;
   scene.add(ceilGrid);
 
+  // Deep atmospheric starfield / data-nodes for multi-layer Z-depth
+  const STAR_COUNT = isCoarse ? 140 : 260;
+  const starPositions = new Float32Array(STAR_COUNT * 3);
+  for (let s = 0; s < STAR_COUNT; s++) {
+    starPositions[s * 3] = (Math.random() - 0.5) * 34;
+    starPositions[s * 3 + 1] = (Math.random() - 0.5) * 18;
+    starPositions[s * 3 + 2] = 12 - Math.random() * 100;
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+  const starMat = new THREE.PointsMaterial({
+    color: 0x60a5fa,
+    size: isCoarse ? 0.09 : 0.08,
+    transparent: true,
+    opacity: 0.55,
+  });
+  scene.add(new THREE.Points(starGeo, starMat));
+
   // Suspended 3D webpage wireframe frames (clearly visible in deep Z-space)
-  const PLANE_COUNT = isCoarse ? 14 : 26;
+  const PLANE_COUNT = isCoarse ? 16 : 26;
   const planes = [];
   const baseGeo = new THREE.PlaneGeometry(3.6, 2.3);
   const edgesGeo = new THREE.EdgesGeometry(baseGeo);
@@ -2183,11 +2266,17 @@ code {
   const fillMats = [];
   const dotMatGroups = [];
 
+  function getXScale() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    return aspect < 1 ? Math.max(0.42, aspect * 0.88) : 1;
+  }
+
   for (let i = 0; i < PLANE_COUNT; i++) {
     const side = i % 2 === 0 ? -1 : 1;
     // Place peripheral background tabs in deep Z-space framing the center
-    const x = side * (6.2 + Math.random() * 6.4);
-    const y = (Math.random() - 0.5) * 8.6;
+    const baseX = side * (6.0 + Math.random() * 6.2);
+    const x = baseX * getXScale();
+    const y = (Math.random() - 0.5) * 8.4;
     const z = -6 - i * 2.6;
 
     const lineMat = new THREE.LineBasicMaterial({
@@ -2259,6 +2348,7 @@ code {
       ruleMat,
       dotMats: dotMatGroups[i],
       signalMat,
+      baseX,
       baseY: y,
       baseRotZ: (Math.random() - 0.5) * 0.12,
       brokenCandidate: i % 3 === 0,
@@ -2269,16 +2359,19 @@ code {
 
   // Connecting link filaments
   const linkPositions = new Float32Array((PLANE_COUNT - 1) * 6);
-  for (let i = 0; i < PLANE_COUNT - 1; i++) {
-    const a = planes[i].frame.position;
-    const b = planes[i + 1].frame.position;
-    linkPositions[i * 6] = a.x;
-    linkPositions[i * 6 + 1] = a.y;
-    linkPositions[i * 6 + 2] = a.z;
-    linkPositions[i * 6 + 3] = b.x;
-    linkPositions[i * 6 + 4] = b.y;
-    linkPositions[i * 6 + 5] = b.z;
+  function syncLinkPositions() {
+    for (let i = 0; i < PLANE_COUNT - 1; i++) {
+      const a = planes[i].frame.position;
+      const b = planes[i + 1].frame.position;
+      linkPositions[i * 6] = a.x;
+      linkPositions[i * 6 + 1] = a.y;
+      linkPositions[i * 6 + 2] = a.z;
+      linkPositions[i * 6 + 3] = b.x;
+      linkPositions[i * 6 + 4] = b.y;
+      linkPositions[i * 6 + 5] = b.z;
+    }
   }
+  syncLinkPositions();
   const linkGeo = new THREE.BufferGeometry();
   linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPositions, 3));
   const linkMat = new THREE.LineBasicMaterial({
@@ -2335,16 +2428,26 @@ code {
       "pointermove",
       (e) => {
         pointerX = (e.clientX / window.innerWidth - 0.5) * 1.4;
-        pointerY = -(e.clientY / window.innerHeight - 0.5) * 0.9;
+        pointerY = -(e.clientY / window.innerHeight - 0.5) * 0.55;
       },
       { passive: true }
     );
   }
 
   window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const w = window.innerWidth;
+    const h = Math.max(1, window.innerHeight);
+    camera.fov = getResponsiveFov(w, h);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(w, h);
+
+    const xs = getXScale();
+    for (let i = 0; i < planes.length; i++) {
+      planes[i].frame.position.x = planes[i].baseX * xs;
+    }
+    syncLinkPositions();
+    linkGeo.attributes.position.needsUpdate = true;
   });
 
   function render(now) {
@@ -2359,7 +2462,7 @@ code {
     camera.position.z += (targetZ - camera.position.z) * 0.08;
     camera.position.x += (smoothPX - camera.position.x) * 0.06;
     camera.position.y += (smoothPY - camera.position.y) * 0.06;
-    camera.lookAt(0, 0, camera.position.z - 14);
+    camera.lookAt(0, camera.position.y * 0.45, camera.position.z - 14);
 
     floorGrid.position.z = Math.round(camera.position.z / 2.5) * 2.5 - 18;
     ceilGrid.position.z = floorGrid.position.z;
@@ -2916,7 +3019,7 @@ code {
 
     requestAnimationFrame(tickWb);
   }
-  const tourPills = Array.from(document.querySelectorAll(".tour-pill"));
+  const tourPills = Array.from(document.querySelectorAll(".dash-hotspot"));
   const typedUrlEl = document.getElementById("wb-typed-url");
   const wbCounterEl = document.getElementById("wb-counter");
   const wbSites = Array.from(document.querySelectorAll(".wb-site"));
@@ -3220,7 +3323,9 @@ code {
 
     for (let i = 0; i < count; i++) {
       const item = emergeItems[i];
-      const localP = (stageP - i * slice) / slice;
+      const rawLocalP = (stageP - i * slice) / slice;
+      // Overlap emergence slightly with previous card exit (-0.14 -> 0) so no black gap appears
+      const localP = rawLocalP > -0.14 && rawLocalP <= 0 ? (rawLocalP + 0.14) * 0.55 : rawLocalP;
       const isLast = i === count - 1;
 
       if (localP <= 0) {
