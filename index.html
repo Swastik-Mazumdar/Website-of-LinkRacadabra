@@ -640,7 +640,7 @@
       position: absolute;
       left: 1.2%;
       width: 19.2%;
-      height: 5.2%;
+      height: 4.5%;
       pointer-events: auto;
       background: transparent;
       border: 1px solid transparent;
@@ -651,23 +651,23 @@
     }
 
     .dash-hotspot[data-tour="0"] {
-      top: 12.2%;
+      top: 10.4%;
     }
 
     .dash-hotspot[data-tour="1"] {
-      top: 16.9%;
+      top: 15.1%;
     }
 
     .dash-hotspot[data-tour="2"] {
-      top: 21.6%;
+      top: 19.8%;
     }
 
     .dash-hotspot[data-tour="3"] {
-      top: 30.6%;
+      top: 28.8%;
     }
 
     .dash-hotspot[data-tour="4"] {
-      top: 35.3%;
+      top: 33.5%;
     }
 
     .dash-hotspot:hover,
@@ -687,7 +687,7 @@
    ========================================================= */
     .env-stage {
       position: relative;
-      height: 750vh;
+      height: 1050vh;
     }
 
     .env-sticky-viewport {
@@ -3530,10 +3530,18 @@
         const vw = window.innerWidth;
         const stageRect = envStage.getBoundingClientRect();
         const scrollable = Math.max(1, envStage.offsetHeight - vh);
-        const stageP = clamp01(-stageRect.top / scrollable);
+        const targetStageP = clamp01(-stageRect.top / scrollable);
+        if (typeof updateSectionEmerge.smoothP !== "number") {
+          updateSectionEmerge.smoothP = targetStageP;
+        }
+        updateSectionEmerge.smoothP += (targetStageP - updateSectionEmerge.smoothP) * 0.16;
+        if (Math.abs(targetStageP - updateSectionEmerge.smoothP) < 0.0005) {
+          updateSectionEmerge.smoothP = targetStageP;
+        }
+        const stageP = updateSectionEmerge.smoothP;
         const count = emergeItems.length;
         const slice = 1 / count;
-        let hasActiveFlight = false;
+        let hasActiveFlight = Math.abs(targetStageP - stageP) > 0.0005;
 
         for (let i = 0; i < count; i++) {
           const item = emergeItems[i];
@@ -3606,20 +3614,46 @@
             item.wf.style.opacity = "0";
             item.content.style.opacity = "1";
           } else {
-            if (worldBg) worldBg.setTargetEmerge(i, 1);
-            // Overtake past camera as next tab emerges from the background world
+            // Return smoothly back to its original 3D wireframe tab space in the background world
+            hasActiveFlight = true;
             const xOut = clamp01((localP - 0.80) / 0.20);
-            const tz = xOut * 320;
-            const ty = -xOut * 56;
-            const sc = 1 + xOut * 0.08;
-            item.section.style.zIndex = "12";
+            const s = 1 - (xOut * xOut * (3 - 2 * xOut));
+
+            if (worldBg) worldBg.setTargetEmerge(i, s);
+            const proj = worldBg
+              ? worldBg.getTargetProjection(i, item.shell.offsetWidth, item.shell.offsetHeight)
+              : null;
+
+            const endX = proj ? proj.dx : Math.max(-460, Math.min(460, vw * item.slot.xRatio));
+            const endY = proj ? proj.dy : item.slot.y;
+            const endScaleX = proj ? proj.startScaleX : 0.28;
+            const endScaleY = proj ? proj.startScaleY : 0.28;
+            const endRy = proj ? proj.rotYDeg : item.slot.ry;
+            const endRz = proj ? proj.rotZDeg : 0;
+            const endRx = proj ? 0 : item.slot.rx;
+
+            const tx = (1 - s) * endX;
+            const ty = (1 - s) * endY;
+            const tz = proj ? 0 : (1 - s) * START_Z;
+            const ry = (1 - s) * endRy;
+            const rx = (1 - s) * endRx;
+            const rz = (1 - s) * endRz;
+            const scX = endScaleX + s * (1 - endScaleX);
+            const scY = endScaleY + s * (1 - endScaleY);
+
+            const handoffOp = clamp01(s / 0.16);
+            const wfOp = s < 0.60 ? 1 : 1 - clamp01((s - 0.60) / 0.18);
+            const ctOp = s < 0.76 ? 0 : clamp01((s - 0.76) / 0.24);
+            const bgAlpha = 0.42 + clamp01((s - 0.60) / 0.32) * 0.58;
+
+            item.section.style.zIndex = String(2 + Math.round(s * 8));
             item.section.style.pointerEvents = "none";
-            item.shell.style.transform = `perspective(1200px) translate3d(0px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) scale(${sc.toFixed(4)})`;
-            item.shell.style.opacity = (1 - xOut).toFixed(3);
-            item.shell.style.backgroundColor = "#0b0d12";
+            item.shell.style.transform = `perspective(1200px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scX.toFixed(4)}, ${scY.toFixed(4)})`;
+            item.shell.style.opacity = (handoffOp * (0.82 + s * 0.18)).toFixed(3);
+            item.shell.style.backgroundColor = `rgba(11, 13, 18, ${bgAlpha.toFixed(3)})`;
             item.shell.style.borderColor = "";
-            item.wf.style.opacity = "0";
-            item.content.style.opacity = "1";
+            item.wf.style.opacity = wfOp.toFixed(3);
+            item.content.style.opacity = ctOp.toFixed(3);
           }
         }
 
