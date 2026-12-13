@@ -630,58 +630,6 @@
       opacity: 0.35;
     }
 
-    .dash-hotspots {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .dash-hotspot {
-      position: absolute;
-      left: 1.2%;
-      width: 19.2%;
-      height: 3.8%;
-      pointer-events: auto;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 7px;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-    }
-
-    .dash-hotspot[data-tour="0"] {
-      top: 13.5%;
-    }
-
-    .dash-hotspot[data-tour="1"] {
-      top: 18.2%;
-    }
-
-    .dash-hotspot[data-tour="2"] {
-      top: 22.9%;
-    }
-
-    .dash-hotspot[data-tour="3"] {
-      top: 33.2%;
-    }
-
-    .dash-hotspot[data-tour="4"] {
-      top: 37.8%;
-    }
-
-    .dash-hotspot:hover,
-    .dash-hotspot:focus-visible {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.35);
-      outline: none;
-    }
-
-    .dash-hotspot.is-active {
-      border-color: transparent;
-      box-shadow: none;
-    }
-
     /* =========================================================
    MAIN CONTENT SECTIONS (Pinned 3D Background Tab -> UI Card)
    ========================================================= */
@@ -2121,16 +2069,6 @@
                 <div class="tour-dash" id="tour-dash">
                   <img src="./assets/linkresurrector-ui.png" alt="LinkResurrector v1.3.0 dashboard" class="tour-img"
                     id="tour-img" />
-                  <div class="dash-hotspots" role="tablist" aria-label="Dashboard sidebar tabs">
-                    <button class="dash-hotspot is-active" data-tour="0" type="button" role="tab"
-                      aria-label="Overview"></button>
-                    <button class="dash-hotspot" data-tour="1" type="button" role="tab"
-                      aria-label="Saved Links"></button>
-                    <button class="dash-hotspot" data-tour="2" type="button" role="tab" aria-label="Dead 404s"></button>
-                    <button class="dash-hotspot" data-tour="3" type="button" role="tab"
-                      aria-label="Resurrector"></button>
-                    <button class="dash-hotspot" data-tour="4" type="button" role="tab" aria-label="Settings"></button>
-                  </div>
                 </div>
               </div>
             </div>
