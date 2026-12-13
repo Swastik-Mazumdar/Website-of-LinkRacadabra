@@ -2762,12 +2762,14 @@
           const vFovRad = (camera.fov * Math.PI) / 180;
           const projH = (2.3 / (2 * dist * Math.tan(vFovRad * 0.5))) * vh;
           const projW = (3.6 / 2.3) * projH;
-          const startScale = Math.max(0.14, Math.min(0.45, projW / Math.max(320, shellW || 800)));
+          const startScaleX = Math.max(0.12, Math.min(0.65, projW / Math.max(240, shellW || 800)));
+          const startScaleY = Math.max(0.09, Math.min(0.55, projH / Math.max(180, shellH || 520)));
 
           return {
             dx,
             dy,
-            startScale,
+            startScaleX,
+            startScaleY,
             rotYDeg: (p.frame.rotation.y * 180) / Math.PI,
             rotZDeg: (p.frame.rotation.z * 180) / Math.PI,
           };
@@ -3551,7 +3553,8 @@
 
             const startX = proj ? proj.dx : Math.max(-460, Math.min(460, vw * item.slot.xRatio));
             const startY = proj ? proj.dy : item.slot.y;
-            const startScale = proj ? proj.startScale : 0.28;
+            const startScaleX = proj ? proj.startScaleX : 0.28;
+            const startScaleY = proj ? proj.startScaleY : 0.28;
             const startRy = proj ? proj.rotYDeg : item.slot.ry;
             const startRz = proj ? proj.rotZDeg : 0;
             const startRx = proj ? 0 : item.slot.rx;
@@ -3562,7 +3565,8 @@
             const ry = (1 - s) * startRy;
             const rx = (1 - s) * startRx;
             const rz = (1 - s) * startRz;
-            const sc = startScale + s * (1 - startScale);
+            const scX = startScaleX + s * (1 - startScaleX);
+            const scY = startScaleY + s * (1 - startScaleY);
 
             // Hand off from the 3D world wireframe tab (0 -> 0.16), then reveal solid card + text (0.60 -> 1.0)
             const handoffOp = clamp01(progress / 0.16);
@@ -3572,7 +3576,7 @@
 
             item.section.style.zIndex = String(2 + Math.round(progress * 8));
             item.section.style.pointerEvents = progress > 0.9 ? "auto" : "none";
-            item.shell.style.transform = `perspective(1200px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+            item.shell.style.transform = `perspective(1200px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scX.toFixed(4)}, ${scY.toFixed(4)})`;
             item.shell.style.opacity = (handoffOp * (0.82 + s * 0.18)).toFixed(3);
             item.shell.style.backgroundColor = `rgba(11, 13, 18, ${bgAlpha.toFixed(3)})`;
             item.shell.style.borderColor = "";
