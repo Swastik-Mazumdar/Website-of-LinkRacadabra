@@ -3094,7 +3094,7 @@
         if (startCue) startCue.style.opacity = String(Math.max(0, 1 - p * 4));
 
         const headerVisible = p > 0.55;
-        const docked = p >= 0.72;
+        const docked = p >= 0.55;
         siteHeader.classList.toggle("is-active", headerVisible);
         siteHeader.classList.toggle("is-docked", docked);
         logoImg.style.visibility = docked ? "hidden" : "visible";
