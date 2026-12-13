@@ -3039,7 +3039,7 @@
           dstTitleCx: dstTitle.left + dstTitle.width / 2,
           dstTitleCy: dstTitle.top + dstTitle.height / 2,
           dstTitleW: dstTitle.width || 110,
-          endY: Math.max(260, startScreen.offsetHeight * 0.94),
+          endY: Math.max(260, startScreen.offsetHeight * 0.65),
         };
       }
 
@@ -3093,8 +3093,8 @@
 
         if (startCue) startCue.style.opacity = String(Math.max(0, 1 - p * 4));
 
-        const headerVisible = p > 0.65;
-        const docked = p >= 0.98;
+        const headerVisible = p > 0.55;
+        const docked = p >= 0.72;
         siteHeader.classList.toggle("is-active", headerVisible);
         siteHeader.classList.toggle("is-docked", docked);
         logoImg.style.visibility = docked ? "hidden" : "visible";
