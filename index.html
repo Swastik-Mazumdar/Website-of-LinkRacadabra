@@ -2721,8 +2721,18 @@
             for (let i = 0; i < planes.length; i++) {
               if (used.has(i)) continue;
               const pz = planes[i].frame.position.z;
-              if (pz <= camZAtStart - 10 && pz >= camZAtStart - 26) {
+              const py = planes[i].frame.position.y;
+              if (pz <= camZAtStart - 10 && pz >= camZAtStart - 26 && py >= -1.2) {
                 candidates.push(i);
+              }
+            }
+            if (candidates.length === 0) {
+              for (let i = 0; i < planes.length; i++) {
+                if (used.has(i)) continue;
+                const pz = planes[i].frame.position.z;
+                if (pz <= camZAtStart - 10 && pz >= camZAtStart - 26) {
+                  candidates.push(i);
+                }
               }
             }
             if (candidates.length === 0) {
