@@ -638,46 +638,48 @@
 
     .dash-hotspot {
       position: absolute;
-      left: 1.4%;
-      width: 17.2%;
-      height: 4.8%;
+      left: 1.2%;
+      width: 19.2%;
+      height: 4.6%;
       pointer-events: auto;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 7px;
       cursor: pointer;
       padding: 0;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
     .dash-hotspot[data-tour="0"] {
-      top: 15.8%;
+      top: 11.8%;
     }
 
     .dash-hotspot[data-tour="1"] {
-      top: 21.3%;
+      top: 16.5%;
     }
 
     .dash-hotspot[data-tour="2"] {
-      top: 26.8%;
+      top: 21.2%;
     }
 
     .dash-hotspot[data-tour="3"] {
-      top: 36.2%;
+      top: 30.2%;
     }
 
     .dash-hotspot[data-tour="4"] {
-      top: 41.6%;
+      top: 34.9%;
     }
 
-    .dash-hotspot:hover {
-      background: rgba(56, 189, 248, 0.08);
+    .dash-hotspot:hover,
+    .dash-hotspot:focus-visible {
+      background: rgba(56, 189, 248, 0.1);
       border-color: rgba(56, 189, 248, 0.35);
+      outline: none;
     }
 
     .dash-hotspot.is-active {
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.14);
+      border-color: transparent;
+      box-shadow: none;
     }
 
     /* =========================================================
